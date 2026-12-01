@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>X STOR — Gaming Services</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090909;color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:22px 7%;
+  border-bottom:1px solid #252525;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ff3030}
+nav a{
+  color:#aaa;text-decoration:none;
+  margin-left:18px;font-size:14px;
+}
+nav a:hover{color:#ff3030}
+.hero{
+  text-align:center;padding:95px 20px 85px;
+  background:radial-gradient(ellipse at center,#351010 0%,#090909 65%);
+}
+.hero h1{font-size:clamp(42px,9vw,76px);font-weight:900}
+.hero h1 span{color:#ff3030}
+.hero p{color:#aaa;margin:18px auto;max-width:500px;line-height:1.6}
+.btn{
+  display:inline-block;background:#ff3030;
+  color:white;text-decoration:none;
+  padding:15px 27px;border-radius:7px;
+  font-weight:bold;margin-top:18px;
+}
+.btn:hover{background:#d51e1e}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:30px}
+.heading p{color:#888;margin-top:10px}
+.games{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;max-width:1050px;margin:auto;
+}
+.card{
+  background:#151515;border:1px solid #292929;
+  border-radius:12px;padding:25px;
+  transition:.2s;
+}
+.card:hover{border-color:#ff3030;transform:translateY(-4px)}
+.card .number{color:#ff3030;font-size:13px;font-weight:bold}
+.card h3{font-size:22px;margin:17px 0 10px}
+.card p{color:#aaa;line-height:1.6;font-size:14px}
+.tag{
+  display:inline-block;color:#ff6666;
+  background:#321313;padding:6px 10px;
+  border-radius:5px;font-size:12px;margin-top:18px;
+}
+.about{
+  background:#111;text-align:center;
+}
+.about p{
+  color:#aaa;max-width:650px;
+  margin:17px auto;line-height:1.7;
+}
+footer{
+  border-top:1px solid #292929;
+  padding:28px 15px;text-align:center;
+  color:#777;font-size:13px;
+}
+@media(max-width:700px){
+  header{padding:18px 5%;flex-wrap:wrap;gap:15px}
+  nav{width:100%;display:flex;justify-content:space-between}
+  nav a{margin:0;font-size:12px}
+  .hero{padding:75px 18px}
+  .games{grid-template-columns:1fr}
+  section{padding:48px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">X <span>STOR</span></div>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#games">Игры</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>WELCOME TO <span>X STOR</span></h1>
+  <p>Игровой сервис для тех, кто живёт играми.
+  Услуги, оформление и помощь игровому сообществу.</p>
+  <a class="btn" href="#games">Смотреть услуги</a>
+</section>
+
+<section id="games">
+  <div class="heading">
+    <h2>НАШИ НАПРАВЛЕНИЯ</h2>
+    <p>Выбери свою игру</p>
+  </div>
+
+  <div class="games">
+    <article class="card">
+      <div class="number">01 / PUBG MOBILE</div>
+      <h3>Metro Royale</h3>
+      <p>Игровые видеоролики, оформление и обучающие материалы по Metro Royale.</p>
+      <span class="tag">PUBG MOBILE</span>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / STANDOFF 2</div>
+      <h3>Standoff 2</h3>
+      <p>Монтаж игровых моментов, создание обложек и оформление игровых каналов.</p>
+      <span class="tag">STANDOFF 2</span>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / OXIDE</div>
+      <h3>Survival Island</h3>
+      <p>Проекты баз, идеи строительства и обучающие материалы для игроков.</p>
+      <span class="tag">OXIDE</span>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="heading">
+    <h2>ПОЧЕМУ X STOR?</h2>
+  </div>
+  <p>Наша идея — создать удобное место для игроков,
+  где можно найти интересные игровые материалы,
+  оформление и полезные услуги.</p>
+</section>
+
+<section id="contacts">
+  <div class="heading">
+    <h2>КОНТАКТЫ</h2>
+    <p>Скоро здесь появятся способы связи и оформления заказов.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 X STOR — GAMING SERVICES
+</footer>
+
+</body>
+</html>
