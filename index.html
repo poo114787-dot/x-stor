@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,151 +6,216 @@
 <meta name="theme-color" content="#090909">
 <title>X STOR — Gaming Services</title>
 <style>
+:root{--bg:#08090b;--panel:#111317;--panel2:#171a20;--line:#292d35;--red:#f04444;--muted:#9a9da6;--white:#f5f5f6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#090909;color:#fff;
-  font-family:Arial,sans-serif;
-}
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:22px 7%;
-  border-bottom:1px solid #252525;
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#ff3030}
-nav a{
-  color:#aaa;text-decoration:none;
-  margin-left:18px;font-size:14px;
-}
-nav a:hover{color:#ff3030}
-.hero{
-  text-align:center;padding:95px 20px 85px;
-  background:radial-gradient(ellipse at center,#351010 0%,#090909 65%);
-}
-.hero h1{font-size:clamp(42px,9vw,76px);font-weight:900}
-.hero h1 span{color:#ff3030}
-.hero p{color:#aaa;margin:18px auto;max-width:500px;line-height:1.6}
-.btn{
-  display:inline-block;background:#ff3030;
-  color:white;text-decoration:none;
-  padding:15px 27px;border-radius:7px;
-  font-weight:bold;margin-top:18px;
-}
-.btn:hover{background:#d51e1e}
-section{padding:65px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:30px}
-.heading p{color:#888;margin-top:10px}
-.games{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:20px;max-width:1050px;margin:auto;
-}
-.card{
-  background:#151515;border:1px solid #292929;
-  border-radius:12px;padding:25px;
-  transition:.2s;
-}
-.card:hover{border-color:#ff3030;transform:translateY(-4px)}
-.card .number{color:#ff3030;font-size:13px;font-weight:bold}
-.card h3{font-size:22px;margin:17px 0 10px}
-.card p{color:#aaa;line-height:1.6;font-size:14px}
-.tag{
-  display:inline-block;color:#ff6666;
-  background:#321313;padding:6px 10px;
-  border-radius:5px;font-size:12px;margin-top:18px;
-}
-.about{
-  background:#111;text-align:center;
-}
-.about p{
-  color:#aaa;max-width:650px;
-  margin:17px auto;line-height:1.7;
-}
-footer{
-  border-top:1px solid #292929;
-  padding:28px 15px;text-align:center;
-  color:#777;font-size:13px;
-}
-@media(max-width:700px){
-  header{padding:18px 5%;flex-wrap:wrap;gap:15px}
-  nav{width:100%;display:flex;justify-content:space-between}
-  nav a{margin:0;font-size:12px}
-  .hero{padding:75px 18px}
-  .games{grid-template-columns:1fr}
-  section{padding:48px 6%}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.site-header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #22252b;background:#090a0c;position:sticky;top:0;z-index:20}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px}.logo span{color:var(--red)}
+.main-nav{display:flex;gap:27px;color:#b8bac0;font-size:14px}.main-nav a:hover{color:#fff}
+.header-actions{display:flex;gap:10px;align-items:center}
+.small-btn,.outline-btn,.primary-btn{border:1px solid var(--line);border-radius:6px;padding:11px 16px;background:#15171c;color:#fff;cursor:pointer;font-weight:700}
+.primary-btn{background:var(--red);border-color:var(--red);color:#fff}.primary-btn:hover{background:#d93636}
+.outline-btn:hover,.small-btn:hover{border-color:var(--red)}
+.menu-btn{display:none}
+.view{display:none}.view.active{display:block}
+.home-hero{min-height:520px;padding:90px 7%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#45191b 0%,#1b1013 28%,#090a0c 67%)}
+.home-hero:after{content:"";position:absolute;right:7%;top:12%;width:34vw;height:34vw;max-width:440px;max-height:440px;border:1px solid #743033;transform:rotate(35deg);box-shadow:0 0 80px #6b17172b}
+.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{color:#ff6a6a;font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:17px 0;font-weight:950;letter-spacing:-2px}
+h1 span,.red{color:var(--red)}
+.hero-copy p{color:#b0b1b8;line-height:1.7;max-width:510px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.section{padding:65px 7%}.section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:30px}.section-head p{color:var(--muted);margin-top:9px}
+.game-grid,.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:auto}
+.game-card,.service-card,.info-card{background:linear-gradient(145deg,#17191f,#101216);border:1px solid var(--line);border-radius:10px;padding:24px;transition:.2s}
+.game-card{cursor:pointer;min-height:190px}.game-card:hover,.service-card:hover{border-color:#8f3438;transform:translateY(-3px)}
+.card-index{color:#ff6666;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.game-card h3,.service-card h3{font-size:22px;margin:16px 0 9px}.game-card p,.service-card p{color:#a7a9b0;font-size:14px;line-height:1.6}
+.pill{display:inline-block;margin-top:17px;padding:6px 9px;border-radius:4px;background:#311719;color:#ff8585;font-size:11px;font-weight:bold}
+.about{background:#101216;text-align:center}.about p{max-width:680px;margin:16px auto;color:#a7a9b0;line-height:1.8}
+.footer{padding:28px 7%;border-top:1px solid var(--line);color:#737780;text-align:center;font-size:12px}
+.metro-page{padding:26px 7% 70px;max-width:1400px;margin:auto}
+.back-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.back-link{background:transparent;border:0;color:#b8bac0;cursor:pointer;padding:8px 0}.back-link:hover{color:#fff}
+.metro-hero{min-height:370px;border:1px solid #492326;border-radius:12px;overflow:hidden;position:relative;display:flex;align-items:center;padding:clamp(25px,5vw,58px);background:radial-gradient(ellipse at 78% 45%,#72272b 0%,#351619 25%,#151014 52%,#0b0c0f 78%)}
+.metro-hero:before{content:"";position:absolute;right:8%;top:-22%;width:310px;height:145%;border:2px solid #b34a4b55;transform:rotate(25deg);box-shadow:0 0 60px #d12b2b22}
+.metro-hero:after{content:"";position:absolute;right:15%;bottom:-65%;width:250px;height:250px;border:1px solid #ff6c6c66;border-radius:50%;box-shadow:0 0 0 24px #ff6c6c0c,0 0 0 50px #ff6c6c09}
+.metro-hero-copy{max-width:600px;position:relative;z-index:1}
+.metro-hero h1{font-size:clamp(42px,7vw,74px);margin:14px 0 12px}
+.metro-hero p{color:#c0b8ba;line-height:1.7;max-width:520px}
+.hero-stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:25px}
+.stat{border-left:2px solid var(--red);padding-left:11px}.stat strong{display:block;font-size:18px}.stat small{color:#a7a0a3;font-size:11px}
+.disclaimer{margin:16px 0 0;color:#858891;font-size:12px;line-height:1.6}
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.service-card{min-height:190px;display:flex;flex-direction:column;align-items:flex-start}
+.service-card .service-bottom{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}
+.service-card .service-bottom span{color:#a8aab1;font-size:12px}
+.order-wrap{max-width:760px;margin:38px auto 0;background:#111419;border:1px solid var(--line);border-radius:10px;padding:25px}
+.order-wrap h2{font-size:25px;margin-bottom:7px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#c5c6cb;font-weight:700}
+.field input,.field select,.field textarea{width:100%;background:#090b0e;border:1px solid #30343d;border-radius:6px;color:#fff;padding:13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:90px;resize:vertical}
+.checkline{display:flex;gap:10px;align-items:flex-start;color:#9da0a8;font-size:12px;line-height:1.5;margin:16px 0}
+.checkline input{margin-top:2px;accent-color:var(--red)}
+.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice{font-size:11px;color:#858891;line-height:1.55;margin-top:14px}
+.success{display:none;background:#122219;border:1px solid #315a3e;color:#b8e4c4;padding:13px;border-radius:6px;margin-top:14px;font-size:13px;line-height:1.5}
+.admin-area{max-width:1100px;margin:0 auto;padding:35px 7% 70px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.admin-head p{color:var(--muted);font-size:13px;margin-top:6px}
+.order-list{display:grid;gap:12px}
+.order-item{background:#13161b;border:1px solid var(--line);border-radius:8px;padding:17px;display:grid;grid-template-columns:1fr auto;gap:15px}
+.order-item p{font-size:13px;color:#a8abb3;line-height:1.6;margin-top:5px}
+.order-item select{background:#090b0e;border:1px solid #383d47;color:white;padding:9px;border-radius:5px}
+.empty{padding:28px;text-align:center;border:1px dashed #383d47;border-radius:8px;color:#92959e}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .site-header{height:auto;min-height:66px;padding:14px 5%;flex-wrap:wrap}.logo{font-size:22px}
+ .main-nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:12px}
+ .header-actions .small-btn{padding:9px 11px;font-size:12px}
+ .home-hero{min-height:450px;padding:75px 6%}.home-hero:after{right:-15%;width:65vw;height:65vw}
+ .section{padding:48px 6%}.game-grid{grid-template-columns:1fr}
+ .metro-page{padding:20px 5% 50px}.metro-hero{min-height:350px;padding:25px 20px}
+ .metro-hero:before{right:-25%;opacity:.65}.metro-hero:after{right:-10%}
+ .service-grid{grid-template-columns:1fr}.order-wrap{padding:19px}
+ .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .order-item{grid-template-columns:1fr}.order-item select{width:100%}
 }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">X <span>STOR</span></div>
-  <nav>
-    <a href="#home">Главная</a>
-    <a href="#games">Игры</a>
-    <a href="#about">О нас</a>
-    <a href="#contacts">Контакты</a>
+<header class="site-header">
+  <a class="logo" href="#" onclick="showView('home');return false">X <span>STOR</span></a>
+  <nav class="main-nav">
+    <a href="#" onclick="showView('home');return false">Главная</a>
+    <a href="#games" onclick="showView('home')">Игры</a>
+    <a href="#about" onclick="showView('home')">О нас</a>
+    <a href="#contacts" onclick="showView('home')">Контакты</a>
   </nav>
+  <div class="header-actions">
+    <button class="small-btn" onclick="showView('orders')">Мои заказы</button>
+    <button class="small-btn" onclick="showView('admin')">Команда</button>
+  </div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <h1>WELCOME TO <span>X STOR</span></h1>
-  <p>Игровой сервис для тех, кто живёт играми.
-  Услуги, оформление и помощь игровому сообществу.</p>
-  <a class="btn" href="#games">Смотреть услуги</a>
-</section>
-
-<section id="games">
-  <div class="heading">
-    <h2>НАШИ НАПРАВЛЕНИЯ</h2>
-    <p>Выбери свою игру</p>
-  </div>
-
-  <div class="games">
-    <article class="card">
-      <div class="number">01 / PUBG MOBILE</div>
-      <h3>Metro Royale</h3>
-      <p>Игровые видеоролики, оформление и обучающие материалы по Metro Royale.</p>
-      <span class="tag">PUBG MOBILE</span>
-    </article>
-
-    <article class="card">
-      <div class="number">02 / STANDOFF 2</div>
-      <h3>Standoff 2</h3>
-      <p>Монтаж игровых моментов, создание обложек и оформление игровых каналов.</p>
-      <span class="tag">STANDOFF 2</span>
-    </article>
-
-    <article class="card">
-      <div class="number">03 / OXIDE</div>
-      <h3>Survival Island</h3>
-      <p>Проекты баз, идеи строительства и обучающие материалы для игроков.</p>
-      <span class="tag">OXIDE</span>
-    </article>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="heading">
-    <h2>ПОЧЕМУ X STOR?</h2>
-  </div>
-  <p>Наша идея — создать удобное место для игроков,
-  где можно найти интересные игровые материалы,
-  оформление и полезные услуги.</p>
-</section>
-
-<section id="contacts">
-  <div class="heading">
-    <h2>КОНТАКТЫ</h2>
-    <p>Скоро здесь появятся способы связи и оформления заказов.</p>
-  </div>
-</section>
+<main id="homeView" class="view active">
+  <section class="home-hero">
+    <div class="hero-copy">
+      <div class="eyebrow">GAMING SERVICES / EST. 2026</div>
+      <h1>WELCOME TO<br><span>X STOR</span></h1>
+      <p>Игровой сервис для тех, кто живёт играми. Выбирай направление, оформляй заявку и следи за её выполнением.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="openMetro()">Открыть Metro Royale</button>
+        <a class="outline-btn" href="#games">Все направления</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="games">
+    <div class="section-head"><h2>НАШИ НАПРАВЛЕНИЯ</h2><p>Выбери свою игру</p></div>
+    <div class="game-grid">
+      <article class="game-card" onclick="openMetro()"><div class="card-index">01 / PUBG MOBILE</div><h3>Metro Royale</h3><p>Сопровождение в игре, обучение и помощь с тактикой режима.</p><span class="pill">ОТКРЫТЬ РАЗДЕЛ</span></article>
+      <article class="game-card"><div class="card-index">02 / STANDOFF 2</div><h3>Standoff 2</h3><p>Направление готовится к запуску. Скоро появятся услуги.</p><span class="pill">СКОРО</span></article>
+      <article class="game-card"><div class="card-index">03 / OXIDE</div><h3>Oxide</h3><p>Направление готовится к запуску. Скоро появятся услуги.</p><span class="pill">СКОРО</span></article>
+    </div>
+  </section>
+  <section class="section about" id="about"><div class="section-head"><h2>КАК РАБОТАЕТ X STOR</h2></div><p>Вы отправляете заявку, команда проверяет её и связывается с вами для согласования деталей. Статус заказа можно посмотреть в разделе «Мои заказы» на этом устройстве.</p></section>
+  <section class="section" id="contacts"><div class="section-head"><h2>КОНТАКТЫ</h2><p>Контактные способы добавим перед полноценным запуском.</p></div></section>
 </main>
 
-<footer>
-  © 2026 X STOR — GAMING SERVICES
-</footer>
+<main id="metroView" class="view">
+ <div class="metro-page">
+  <div class="back-row"><button class="back-link" onclick="showView('home')">← На главную</button><span class="eyebrow">X STOR / PUBG MOBILE</span></div>
+  <section class="metro-hero">
+   <div class="metro-hero-copy">
+    <div class="eyebrow">PUBG MOBILE · METRO ROYALE</div>
+    <h1>METRO <span>ROYALE</span></h1>
+    <p>Отдельное направление X STOR для игроков Metro Royale. Выбирай доступную услугу, отправляй заявку и получай подтверждение от команды.</p>
+    <div class="hero-stats"><div class="stat"><strong>24/7</strong><small>ПРИЁМ ЗАЯВОК</small></div><div class="stat"><strong>5 мин*</strong><small>ЦЕЛЬ ПО ВРЕМЕНИ ОТВЕТА</small></div><div class="stat"><strong>X STOR</strong><small>СВОЯ КОМАНДА</small></div></div>
+   </div>
+  </section>
+  <p class="disclaimer">*Пять минут — желаемое время первичного ответа после проверки заявки, а не гарантия выполнения любой услуги. Фактические сроки согласуются отдельно.</p>
 
+  <section class="section" style="padding-left:0;padding-right:0">
+   <div class="section-head"><h2>УСЛУГИ METRO ROYALE</h2><p>Выбери, с чем команда может помочь</p></div>
+   <div class="service-grid">
+    <article class="service-card"><div class="card-index">01 / СОВМЕСТНАЯ ИГРА</div><h3>Сопровождение</h3><p>Совместная игровая сессия с исполнителем: командная игра, тактика и помощь в освоении режима.</p><div class="service-bottom"><span>Срок — по согласованию</span><button class="primary-btn" onclick="chooseService('Сопровождение')">Выбрать</button></div></article>
+    <article class="service-card"><div class="card-index">02 / ОБУЧЕНИЕ</div><h3>Тактика и обучение</h3><p>Разбор снаряжения, маршрутов, экономики режима и игровых решений. Без входа в аккаунт.</p><div class="service-bottom"><span>Срок — по согласованию</span><button class="primary-btn" onclick="chooseService('Тактика и обучение')">Выбрать</button></div></article>
+    <article class="service-card"><div class="card-index">03 / НАСТРОЙКА</div><h3>Помощь с настройками</h3><p>Помощь с управлением, чувствительностью и настройками игры под твой стиль.</p><div class="service-bottom"><span>Срок — по согласованию</span><button class="primary-btn" onclick="chooseService('Помощь с настройками')">Выбрать</button></div></article>
+    <article class="service-card"><div class="card-index">04 / КОНСУЛЬТАЦИЯ</div><h3>Разбор инвентаря</h3><p>Подскажем, как разумно подготовить экипировку и распорядиться внутриигровыми ресурсами.</p><div class="service-bottom"><span>Срок — по согласованию</span><button class="primary-btn" onclick="chooseService('Разбор инвентаря')">Выбрать</button></div></article>
+   </div>
+  </section>
+
+  <section class="order-wrap" id="orderForm">
+   <h2>ОФОРМИТЬ ЗАЯВКУ</h2><p class="sub">Оставь данные для связи. Никогда не указывай пароль, код подтверждения или данные для входа в аккаунт.</p>
+   <form id="newOrderForm">
+    <div class="form-grid">
+     <div class="field"><label for="service">Услуга</label><select id="service" required><option value="">Выбери услугу</option><option>Сопровождение</option><option>Тактика и обучение</option><option>Помощь с настройками</option><option>Разбор инвентаря</option></select></div>
+     <div class="field"><label for="nickname">Игровой ник</label><input id="nickname" maxlength="40" placeholder="Твой ник в игре" required></div>
+     <div class="field"><label for="contact">Способ связи</label><input id="contact" maxlength="80" placeholder="Например, Telegram @ник" required></div>
+     <div class="field"><label for="time">Когда удобно</label><select id="time"><option>Как можно скорее</option><option>В ближайший час</option><option>Позже, согласуем время</option></select></div>
+     <div class="field full"><label for="details">Комментарий к заказу</label><textarea id="details" maxlength="500" placeholder="Опиши, что именно тебе нужно (не указывай пароли и коды)"></textarea></div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="safeCheck" required><span>Подтверждаю, что не отправляю пароль, код подтверждения и не прошу выполнять действия с передачей доступа к аккаунту.</span></label>
+    <div class="form-actions"><button class="primary-btn" type="submit">Отправить заявку</button><button class="outline-btn" type="reset">Очистить</button></div>
+    <div class="success" id="successMsg"></div>
+    <p class="notice">Демонстрационная версия: заявки сохраняются только в этом браузере на этом устройстве. Сейчас сайт не принимает оплату, не отправляет уведомления команде и не передаёт заказы на сервер.</p>
+   </form>
+  </section>
+ </div>
+</main>
+
+<main id="ordersView" class="view">
+ <section class="admin-area"><div class="admin-head"><div><div class="eyebrow">X STOR / CLIENT AREA</div><h1 style="font-size:38px;margin:10px 0">МОИ <span>ЗАКАЗЫ</span></h1><p>Заявки, созданные в этом браузере.</p></div><button class="outline-btn" onclick="showView('metro')">К услугам</button></div><div id="clientOrders" class="order-list"></div></section>
+</main>
+
+<main id="adminView" class="view">
+ <section class="admin-area">
+  <div class="admin-head"><div><div class="eyebrow">X STOR / TEAM WORKSPACE</div><h1 style="font-size:38px;margin:10px 0">ПАНЕЛЬ <span>КОМАНДЫ</span></h1><p>Демонстрационное управление заявками на этом устройстве.</p></div><button class="outline-btn" onclick="showView('home')">На главную</button></div>
+  <div class="notice" style="margin:0 0 18px">Важно: это пока локальный прототип, а не защищённая админ-панель. Все заявки видны только в этом браузере. Для настоящей работы команды понадобится сервер, база данных и авторизация сотрудников.</div>
+  <div id="adminOrders" class="order-list"></div>
+ </section>
+</main>
+
+<footer class="footer">© 2026 X STOR — GAMING SERVICES</footer>
+<script>
+const views={home:'homeView',metro:'metroView',orders:'ordersView',admin:'adminView'};
+const storageKey='xstor_demo_orders_v1';
+function showView(name){
+ Object.values(views).forEach(id=>document.getElementById(id).classList.remove('active'));
+ document.getElementById(views[name]||views.home).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(name==='orders')renderOrders('clientOrders',false);
+ if(name==='admin')renderOrders('adminOrders',true);
+}
+function openMetro(){showView('metro')}
+function chooseService(name){
+ document.getElementById('service').value=name;
+ document.getElementById('orderForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function getOrders(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}}
+function saveOrders(items){localStorage.setItem(storageKey,JSON.stringify(items))}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('newOrderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const order={id:'XS-'+Date.now().toString().slice(-7),service:document.getElementById('service').value,nickname:document.getElementById('nickname').value.trim(),contact:document.getElementById('contact').value.trim(),time:document.getElementById('time').value,details:document.getElementById('details').value.trim(),status:'Ожидает проверки',created:new Date().toLocaleString('ru-RU')};
+ if(!order.service||!order.nickname||!order.contact||!document.getElementById('safeCheck').checked)return;
+ const orders=getOrders();orders.unshift(order);saveOrders(orders);
+ const msg=document.getElementById('successMsg');msg.style.display='block';msg.textContent='Заявка '+order.id+' сохранена в демоверсии. Открой «Мои заказы», чтобы увидеть её статус.';
+ this.reset();
+});
+function renderOrders(target,isAdmin){
+ const root=document.getElementById(target),orders=getOrders();
+ if(!orders.length){root.innerHTML='<div class="empty">Пока нет заявок. Открой Metro Royale и отправь первую заявку.</div>';return}
+ root.innerHTML=orders.map(o=>`<article class="order-item"><div><strong>${escapeHTML(o.id)} · ${escapeHTML(o.service)}</strong><p>Игровой ник: ${escapeHTML(o.nickname)}<br>Связь: ${escapeHTML(o.contact)}<br>Удобное время: ${escapeHTML(o.time)}<br>Комментарий: ${escapeHTML(o.details||'—')}<br>Создан: ${escapeHTML(o.created)}</p><p><strong>Статус: ${escapeHTML(o.status)}</strong></p></div>${isAdmin?`<div><label class="notice" for="status-${escapeHTML(o.id)}">Изменить статус</label><select id="status-${escapeHTML(o.id)}" onchange="changeStatus('${escapeHTML(o.id)}',this.value)"><option ${o.status==='Ожидает проверки'?'selected':''}>Ожидает проверки</option><option ${o.status==='Принят'?'selected':''}>Принят</option><option ${o.status==='В работе'?'selected':''}>В работе</option><option ${o.status==='Выполнен'?'selected':''}>Выполнен</option><option ${o.status==='Отклонён'?'selected':''}>Отклонён</option></select></div>`:''}</article>`).join('');
+}
+function changeStatus(id,status){const orders=getOrders();const item=orders.find(o=>o.id===id);if(item){item.status=status;saveOrders(orders);renderOrders('adminOrders',true)}}
+</script>
 </body>
 </html>
